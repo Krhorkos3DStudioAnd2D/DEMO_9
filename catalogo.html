@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú y Catálogo | Bistro Burger & Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0c0a09;
+            --bg-card: rgba(26, 22, 20, 0.75);
+            --bg-card-solid: #171311;
+            --primary: #f59e0b;
+            --primary-hover: #fbbf24;
+            --accent: #ea580c;
+            --text-main: #fafaf9;
+            --text-muted: #a8a29e;
+            --border-color: rgba(245, 158, 11, 0.15);
+            --border-hover: rgba(245, 158, 11, 0.4);
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-glow: 0 0 40px rgba(234, 88, 12, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Luces de fondo ambientales cálidas */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 5%;
+            left: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .main-container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Encabezado del Catálogo */
+        .catalog-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+        }
+
+        .catalog-title-area h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .catalog-title-area h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .catalog-title-area p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 5px;
+        }
+
+        /* Botón de Regreso */
+        .btn-regresar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-regresar:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #0c0a09;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Categorías de Menú */
+        .menu-section-title {
+            width: 100%;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .menu-section-title i {
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        /* Cuadrícula de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            width: 100%;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            background: var(--bg-card-solid);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(234, 88, 12, 0.4);
+        }
+
+        .product-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            padding: 18px 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .btn-pedir {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .product-card:hover .btn-pedir {
+            background: var(--primary);
+            color: #0c0a09;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .footer span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+            .catalog-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-regresar {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- Cabecera del Catálogo -->
+        <header class="catalog-header">
+            <div class="catalog-title-area">
+                <h1>Nuestro <span>Catálogo</span></h1>
+                <p>Selecciona tu platillo favorito preparado al momento con la más alta calidad.</p>
+            </div>
+            <a href="index.html" class="btn-regresar">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+            </a>
+        </header>
+
+        <!-- Categoría: Hamburguesas Especiales -->
+        <div class="menu-section-title">
+            <i class="fa-solid fa-fire-flame-curved"></i> Hamburguesas Artesanales
+        </div>
+
+        <div class="products-grid">
+            
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <span class="product-badge">Estrella</span>
+                <div class="product-content">
+                    <h3 class="product-title">La Doble Suprema al Carbón</h3>
+                    <p class="product-desc">Doble carne 100% de res selecta (200g c/u), doble queso cheddar fundido, crujiente tocino ahumado, cebolla caramelizada y nuestra salsa secreta Bistro en pan artesanal de papa.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$185 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card">
+                <span class="product-badge">Popular</span>
+                <div class="product-content">
+                    <h3 class="product-title">Truffle Mushroom Burger</h3>
+                    <p class="product-desc">Jugosa carne al carbón, queso suizo emmental, finos champiñones salteados al vino blanco con infusión de aceite de trufa blanca y mayonesa rústica de ajo.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$195 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card">
+                <span class="product-badge">Picante</span>
+                <div class="product-content">
+                    <h3 class="product-title">Spicy Poblana & Cheese</h3>
+                    <p class="product-desc">Carne de res angus, auténtico queso Oaxaca fundido, rajas de chile poblano asadas al carbón, tocino crujiente y aderezo chipotle artesanal ligeramente picante.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$165 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card">
+                <span class="product-badge">Clásica</span>
+                <div class="product-content">
+                    <h3 class="product-title">Bistro Classic Bacon</h3>
+                    <p class="product-desc">La tradicional por excelencia: carne jugosa al carbón, queso cheddar, crujiente tocino ahumado, lechuga romana fresca, rodajas de jitomate y cebolla morada.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$145 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Categoría: Complementos y Bebidas -->
+        <div class="menu-section-title" style="margin-top: 15px;">
+            <i class="fa-solid fa-utensils"></i> Complementos y Bebidas
+        </div>
+
+        <div class="products-grid">
+            
+            <!-- Complemento 1 -->
+            <div class="product-card">
+                <div class="product-content">
+                    <h3 class="product-title">Papas Gajo Especiadas</h3>
+                    <p class="product-desc">Papas gajo crujientes sazonadas con mezcla de hierbas finas, paprika y queso parmesano rallado. Acompañadas de aderezo ranch de la casa.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$75 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+            <!-- Complemento 2 -->
+            <div class="product-card">
+                <div class="product-content">
+                    <h3 class="product-title">Aros de Cebolla Gourmet</h3>
+                    <p class="product-desc">Aros de cebolla gruesos empanados al estilo tempura crujiente, servidos bien calientes con dip de salsa BBQ artesanal ahumada.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$65 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+            <!-- Complemento 3 -->
+            <div class="product-card">
+                <div class="product-content">
+                    <h3 class="product-title">Malteada de Vainilla & Bourbon</h3>
+                    <p class="product-desc">Cremosa malteada elaborada con helado artesanal de vainilla de papantla, toque de extracto de bourbon sin alcohol, crema batida y cereza marrasquino.</p>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">$85 MXN</span>
+                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 <span>Bistro Burger & Co.</span> — Todos los derechos reservados.</p>
+            <p>Precios expresados en moneda nacional (MXN).</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
