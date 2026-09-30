@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Burger & Co. | Experiencia Artesanal</title>
+    <meta name="description" content="Hamburguesas artesanales al carbón, ingredientes frescos y sabor inigualable. Visítanos o pide en línea.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0c0a09;
+            --bg-card: rgba(26, 22, 20, 0.75);
+            --bg-card-solid: #171311;
+            --primary: #f59e0b;
+            --primary-hover: #fbbf24;
+            --accent: #ea580c;
+            --text-main: #fafaf9;
+            --text-muted: #a8a29e;
+            --border-color: rgba(245, 158, 11, 0.15);
+            --border-hover: rgba(245, 158, 11, 0.4);
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-glow: 0 0 40px rgba(234, 88, 12, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Luces de fondo ambientales cálidas */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .main-container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cabecera / Bienvenida */
+        .hero-section {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero-badge {
+            background: rgba(234, 88, 12, 0.15);
+            border: 1px solid rgba(234, 88, 12, 0.3);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 35px rgba(245, 158, 11, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 650px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Botón Destacado al Catálogo */
+        .btn-catalogo {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 18px 45px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: var(--shadow-glow);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 5px;
+        }
+
+        .btn-catalogo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(234, 88, 12, 0.45);
+            filter: brightness(1.1);
+        }
+
+        /* Cuadrícula de Información (Horarios, Dirección, Contacto) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            background: var(--bg-card-solid);
+        }
+
+        .info-card .icon-box {
+            width: 45px;
+            height: 45px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .info-card p, .info-card li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            list-style: none;
+        }
+
+        .info-card ul {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Sección de Mapa Interactivo */
+        .map-section {
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .map-section:hover {
+            border-color: var(--border-hover);
+        }
+
+        .map-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px;
+        }
+
+        .map-header i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .map-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg) contrast(95%); /* Estilo modo oscuro para el mapa */
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .footer span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsividad Móvil */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+            .main-container {
+                gap: 25px;
+            }
+            .btn-catalogo {
+                width: 100%;
+                justify-content: center;
+                padding: 16px 20px;
+            }
+            .map-container {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- Sección de Bienvenida -->
+        <header class="hero-section">
+            <div class="hero-badge">
+                <i class="fa-solid fa-fire"><span> 100% Carne al Carbón</span></i>
+            </div>
+            <h1 class="hero-title">Bistro <span>Burger</span> & Co.</h1>
+            <p class="hero-subtitle">El verdadero arte de la hamburguesa artesanal. Ingredientes frescos de la región, pan horneado en casa y cortes selectos cocinados a la perfección.</p>
+            
+            <!-- Botón Destacado hacia catalogo.html -->
+            <a href="catalogo.html" class="btn-catalogo">
+                <i class="fa-solid fa-burger"></i> Ver Menú y Catálogo
+            </a>
+        </header>
+
+        <!-- Cuadrícula de Información (Horarios, Dirección, Contacto) -->
+        <section class="info-grid">
+            
+            <!-- Horarios -->
+            <div class="info-card">
+                <div class="icon-box">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <h3>Horarios de Atención</h3>
+                <ul>
+                    <li><strong>Martes a Jueves:</strong> 1:00 PM – 10:30 PM</li>
+                    <li><strong>Viernes y Sábado:</strong> 1:00 PM – 11:30 PM</li>
+                    <li><strong>Domingo:</strong> 2:00 PM – 10:00 PM</li>
+                    <li><em>Lunes: Descanso</em></li>
+                </ul>
+            </div>
+
+            <!-- Dirección -->
+            <div class="info-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3>Ubicación</h3>
+                <p><strong>Bistro Burger & Co.</strong></p>
+                <p>Av. Las Palmas #450, Col. Centro Gastronómico, C.P. 45650, Jalisco, México.</p>
+            </div>
+
+            <!-- Contacto -->
+            <div class="info-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <h3>Contacto & Pedidos</h3>
+                <p>¿Antojo en casa? Llámanos o escríbenos:</p>
+                <p>📞 <strong>Tel:</strong> +52 (33) 4455-8899</p>
+                <p>💬 <strong>WhatsApp:</strong> +52 (33) 1234-5678</p>
+                <p>✉️ <strong>Email:</strong> contacto@bistroburger.com</p>
+            </div>
+
+        </section>
+
+        <section class="map-section">
+            <div class="map-header">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <h3>Encuéntranos fácilmente</h3>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d24811986.238330636!2d-6.2401369781850216!3d28.23646048722362!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2smx!4v1790805336922!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 <span>Bistro Burger & Co.</span> — Todos los derechos reservados.</p>
+            <p>Pasión y calidad en cada mordisco.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
