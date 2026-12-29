@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bistro Burger & Co. | Experiencia Artesanal</title>
+    <title>KrhorkosBurguer. | Experiencia Artesanal [DEMO]</title>
     <meta name="description" content="Hamburguesas artesanales al carbón, ingredientes frescos y sabor inigualable. Visítanos o pide en línea.">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -43,7 +43,6 @@
             position: relative;
         }
 
-        /* Luces de fondo ambientales cálidas */
         body::before {
             content: '';
             position: absolute;
@@ -83,7 +82,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Cabecera / Bienvenida */
         .hero-section {
             text-align: center;
             display: flex;
@@ -128,7 +126,6 @@
             line-height: 1.6;
         }
 
-        /* Botón Destacado al Catálogo */
         .btn-catalogo {
             display: inline-flex;
             align-items: center;
@@ -152,7 +149,6 @@
             filter: brightness(1.1);
         }
 
-        /* Cuadrícula de Información (Horarios, Dirección, Contacto) */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -210,7 +206,6 @@
             gap: 6px;
         }
 
-        /* Sección de Mapa Interactivo */
         .map-section {
             width: 100%;
             background: var(--bg-card);
@@ -258,10 +253,9 @@
             width: 100%;
             height: 100%;
             border: 0;
-            filter: invert(90%) hue-rotate(180deg) contrast(95%); /* Estilo modo oscuro para el mapa */
+            filter: invert(90%) hue-rotate(180deg) contrast(95%);
         }
 
-        /* Footer */
         .footer {
             text-align: center;
             font-size: 0.9rem;
@@ -277,7 +271,6 @@
             font-weight: 600;
         }
 
-        /* Responsividad Móvil */
         @media (max-width: 768px) {
             body {
                 padding: 20px 15px;
@@ -300,24 +293,20 @@
 
     <div class="main-container">
         
-        <!-- Sección de Bienvenida -->
         <header class="hero-section">
             <div class="hero-badge">
                 <i class="fa-solid fa-fire"><span> 100% Carne al Carbón</span></i>
             </div>
-            <h1 class="hero-title">Bistro <span>Burger</span> & Co.</h1>
+            <h1 class="hero-title">Krhorkos <span>Burger</span></h1>
             <p class="hero-subtitle">El verdadero arte de la hamburguesa artesanal. Ingredientes frescos de la región, pan horneado en casa y cortes selectos cocinados a la perfección.</p>
             
-            <!-- Botón Destacado hacia catalogo.html -->
             <a href="catalogo.html" class="btn-catalogo">
                 <i class="fa-solid fa-burger"></i> Ver Menú y Catálogo
             </a>
         </header>
 
-        <!-- Cuadrícula de Información (Horarios, Dirección, Contacto) -->
         <section class="info-grid">
             
-            <!-- Horarios -->
             <div class="info-card">
                 <div class="icon-box">
                     <i class="fa-regular fa-clock"></i>
@@ -331,26 +320,24 @@
                 </ul>
             </div>
 
-            <!-- Dirección -->
             <div class="info-card">
                 <div class="icon-box">
                     <i class="fa-solid fa-location-dot"></i>
                 </div>
                 <h3>Ubicación</h3>
-                <p><strong>Bistro Burger & Co.</strong></p>
-                <p>Av. Las Palmas #450, Col. Centro Gastronómico, C.P. 45650, Jalisco, México.</p>
+                <p><strong>[Nombre del negocio] </strong></p>
+                <p>[Dirección del Negocio].</p>
             </div>
 
-            <!-- Contacto -->
             <div class="info-card">
                 <div class="icon-box">
                     <i class="fa-solid fa-phone-volume"></i>
                 </div>
                 <h3>Contacto & Pedidos</h3>
                 <p>¿Antojo en casa? Llámanos o escríbenos:</p>
-                <p>📞 <strong>Tel:</strong> +52 (33) 4455-8899</p>
-                <p>💬 <strong>WhatsApp:</strong> +52 (33) 1234-5678</p>
-                <p>✉️ <strong>Email:</strong> contacto@bistroburger.com</p>
+                <p>📞 <strong>Tel:</strong> [Numero del negocio]</p>
+                <p>💬 <strong>WhatsApp:</strong>[Numero del negocio]</p>
+                <p>✉️ <strong>Email:</strong> [Email del negocio]/p>
             </div>
 
         </section>
@@ -365,9 +352,8 @@
             </div>
         </section>
 
-        <!-- Footer -->
         <footer class="footer">
-            <p>© 2026 <span>Bistro Burger & Co.</span> — Todos los derechos reservados.</p>
+            <p>© 2026 <span>[Nombre del negocio]</span> — Todos los derechos reservados.</p>
             <p>Pasión y calidad en cada mordisco.</p>
         </footer>
 
