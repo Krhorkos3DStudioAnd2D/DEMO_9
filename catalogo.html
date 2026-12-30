@@ -6,7 +6,6 @@
     <title>Menú y Catálogo | [Nombre del negocio].</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
         :root {
             --bg-dark: #0c0a09;
@@ -21,6 +20,8 @@
             --border-hover: rgba(245, 158, 11, 0.4);
             --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
             --shadow-glow: 0 0 40px rgba(234, 88, 12, 0.2);
+            --whatsapp: #25d366;
+            --whatsapp-hover: #20bd5a;
         }
 
         * {
@@ -67,7 +68,7 @@
         }
 
         .main-container {
-            max-width: 1000px;
+            max-width: 1280px;
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -133,6 +134,21 @@
             box-shadow: 0 5px 20px rgba(245, 158, 11, 0.3);
         }
 
+        .catalog-layout {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .menu-column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
         .menu-section-title {
             width: 100%;
             font-size: 1.5rem;
@@ -141,7 +157,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-top: 10px;
+            margin-top: 5px;
         }
 
         .menu-section-title i {
@@ -151,7 +167,7 @@
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 24px;
             width: 100%;
         }
@@ -167,6 +183,7 @@
             justify-content: space-between;
             transition: var(--transition);
             position: relative;
+            cursor: pointer;
         }
 
         .product-card:hover {
@@ -174,6 +191,30 @@
             transform: translateY(-5px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             background: var(--bg-card-solid);
+        }
+
+        .product-card.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+
+        .product-img-wrapper {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            position: relative;
+            background: #1c1917;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
         }
 
         .product-badge {
@@ -189,13 +230,36 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             box-shadow: 0 3px 10px rgba(234, 88, 12, 0.4);
+            z-index: 2;
+        }
+
+        .qty-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: #0c0a09;
+            font-size: 0.85rem;
+            font-weight: 800;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.45);
+            z-index: 2;
+        }
+
+        .product-card.selected .qty-badge {
+            display: flex;
         }
 
         .product-content {
-            padding: 25px;
+            padding: 22px 25px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .product-title {
@@ -211,12 +275,13 @@
         }
 
         .product-footer {
-            padding: 18px 25px;
+            padding: 16px 25px;
             background: rgba(0, 0, 0, 0.2);
             border-top: 1px solid rgba(255, 255, 255, 0.04);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .product-price {
@@ -236,12 +301,198 @@
             cursor: pointer;
             transition: var(--transition);
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .product-card:hover .btn-pedir {
+        .product-card:hover .btn-pedir,
+        .btn-pedir:hover {
             background: var(--primary);
             color: #0c0a09;
             border-color: var(--primary);
+        }
+
+        .order-inspector {
+            position: sticky;
+            top: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .inspector-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .inspector-header h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .inspector-header h2 i {
+            color: var(--primary);
+        }
+
+        .btn-clear {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-clear:hover {
+            color: var(--accent);
+        }
+
+        .inspector-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .inspector-empty {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: center;
+            padding: 25px 10px;
+            line-height: 1.5;
+        }
+
+        .inspector-item {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .inspector-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .inspector-item-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .inspector-item-subtotal {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .inspector-item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .inspector-item-count-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card-solid);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: #0c0a09;
+            border-color: var(--primary);
+        }
+
+        .inspector-summary {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inspector-total-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .inspector-total-value {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .btn-whatsapp-order {
+            width: 100%;
+            background: var(--whatsapp);
+            color: #0c0a09;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp-order:hover {
+            background: var(--whatsapp-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp-order.disabled {
+            opacity: 0.45;
+            pointer-events: none;
         }
 
         .footer {
@@ -257,6 +508,16 @@
         .footer span {
             color: var(--primary);
             font-weight: 600;
+        }
+
+        @media (max-width: 960px) {
+            .catalog-layout {
+                grid-template-columns: 1fr;
+            }
+            .order-inspector {
+                position: static;
+                width: 100%;
+            }
         }
 
         @media (max-width: 768px) {
@@ -277,111 +538,114 @@
 <body>
 
     <div class="main-container">
-        
+
         <header class="catalog-header">
             <div class="catalog-title-area">
                 <h1>Nuestro <span>Catálogo</span></h1>
-                <p>Selecciona tu platillo favorito preparado al momento con la más alta calidad.</p>
+                <p>Selecciona tus productos favoritos para armar tu pedido y enviarlo por WhatsApp.</p>
             </div>
             <a href="index.html" class="btn-regresar">
                 <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
             </a>
         </header>
 
-        <div class="menu-section-title">
-            <i class="fa-solid fa-fire-flame-curved"></i> Hamburguesas Artesanales
-        </div>
+        <div class="catalog-layout">
 
-        <div class="products-grid">
-            
-            <div class="product-card">
-                <span class="product-badge">Estrella</span>
-                <div class="product-content">
-                    <h3 class="product-title">La Doble Suprema al Carbón</h3>
-                    <p class="product-desc">Doble carne 100% de res selecta (200g c/u), doble queso cheddar fundido, crujiente tocino ahumado, cebolla caramelizada y nuestra salsa secreta Bistro en pan artesanal de papa.</p>
+            <div class="menu-column">
+
+                <div class="menu-section-title">
+                    <i class="fa-solid fa-burger"></i> Hamburguesas
                 </div>
-                <div class="product-footer">
-                    <span class="product-price">$185 MXN</span>
-                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
+
+                <div class="products-grid">
+                    <div class="product-card" data-id="hamburguesa-1" data-name="HAMBURGUESA CLÁSICA" data-price="145">
+                        <div class="product-img-wrapper">
+                            <span class="qty-badge" id="badge-hamburguesa-1">0</span>
+                            <span class="product-badge">Estrella</span>
+                            <img src="https://placehold.co/600x400/171311/f59e0b?text=Hamburguesa+de+Referencia" alt="Hamburguesa Clásica" class="product-img">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Hamburguesa Clásica</h3>
+                            <p class="product-desc">Carne jugosa al carbón, queso cheddar fundido, tocino ahumado, lechuga fresca, jitomate y aderezo de la casa.</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$145 MXN</span>
+                            <a href="https://wa.me/33 XXXX XXXX" target="_blank" class="btn-pedir" data-id="hamburguesa-1">
+                                <i class="fa-brands fa-whatsapp"></i> Pedir
+                            </a>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="menu-section-title" style="margin-top: 10px;">
+                    <i class="fa-solid fa-bottle-water"></i> Bebidas
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card" data-id="bebida-1" data-name="REFRESCO DE COLA" data-price="35">
+                        <div class="product-img-wrapper">
+                            <span class="qty-badge" id="badge-bebida-1">0</span>
+                            <span class="product-badge">Fría</span>
+                            <img src="https://placehold.co/600x400/171311/f59e0b?text=Bebida+de+Referencia" alt="Refresco de Cola" class="product-img">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Refresco de Cola</h3>
+                            <p class="product-desc">Bebida refrescante de 355 ml servida bien fría para acompañar tu orden.</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$35 MXN</span>
+                            <a href="https://wa.me/33 XXXX XXXX" target="_blank" class="btn-pedir" data-id="bebida-1">
+                                <i class="fa-brands fa-whatsapp"></i> Pedir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-section-title" style="margin-top: 10px;">
+                    <i class="fa-solid fa-utensils"></i> Complementos
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card" data-id="complemento-1" data-name="PAPAS GAJO" data-price="75">
+                        <div class="product-img-wrapper">
+                            <span class="qty-badge" id="badge-complemento-1">0</span>
+                            <span class="product-badge">Popular</span>
+                            <img src="https://placehold.co/600x400/171311/f59e0b?text=Complemento+de+Referencia" alt="Papas Gajo" class="product-img">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Papas Gajo</h3>
+                            <p class="product-desc">Papas gajo crujientes sazonadas con hierbas finas, paprika y aderezo ranch de la casa.</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$75 MXN</span>
+                            <a href="https://wa.me/33 XXXX XXXX" target="_blank" class="btn-pedir" data-id="complemento-1">
+                                <i class="fa-brands fa-whatsapp"></i> Pedir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            <div class="product-card">
-                <span class="product-badge">Popular</span>
-                <div class="product-content">
-                    <h3 class="product-title">Truffle Mushroom Burger</h3>
-                    <p class="product-desc">Jugosa carne al carbón, queso suizo emmental, finos champiñones salteados al vino blanco con infusión de aceite de trufa blanca y mayonesa rústica de ajo.</p>
+            <aside class="order-inspector">
+                <div class="inspector-header">
+                    <h2><i class="fa-solid fa-receipt"></i> Tu Pedido</h2>
+                    <button type="button" class="btn-clear" id="btn-clear-order">Vaciar</button>
                 </div>
-                <div class="product-footer">
-                    <span class="product-price">$195 MXN</span>
-                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
-                </div>
-            </div>
 
-            <div class="product-card">
-                <span class="product-badge">Picante</span>
-                <div class="product-content">
-                    <h3 class="product-title">Spicy Poblana & Cheese</h3>
-                    <p class="product-desc">Carne de res angus, auténtico queso Oaxaca fundido, rajas de chile poblano asadas al carbón, tocino crujiente y aderezo chipotle artesanal ligeramente picante.</p>
+                <div class="inspector-list" id="inspector-list">
+                    <p class="inspector-empty">Haz clic en cualquier tarjeta para agregar productos a tu orden.</p>
                 </div>
-                <div class="product-footer">
-                    <span class="product-price">$165 MXN</span>
-                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
-                </div>
-            </div>
 
-            <div class="product-card">
-                <span class="product-badge">Clásica</span>
-                <div class="product-content">
-                    <h3 class="product-title">Bistro Classic Bacon</h3>
-                    <p class="product-desc">La tradicional por excelencia: carne jugosa al carbón, queso cheddar, crujiente tocino ahumado, lechuga romana fresca, rodajas de jitomate y cebolla morada.</p>
+                <div class="inspector-summary">
+                    <span class="inspector-total-label">Total final</span>
+                    <span class="inspector-total-value" id="inspector-total">$0 MXN</span>
                 </div>
-                <div class="product-footer">
-                    <span class="product-price">$145 MXN</span>
-                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
-                </div>
-            </div>
 
-        </div>
-
-        <div class="menu-section-title" style="margin-top: 15px;">
-            <i class="fa-solid fa-utensils"></i> Complementos y Bebidas
-        </div>
-
-        <div class="products-grid">
-            
-            <div class="product-card">
-                <div class="product-content">
-                    <h3 class="product-title">Papas Gajo Especiadas</h3>
-                    <p class="product-desc">Papas gajo crujientes sazonadas con mezcla de hierbas finas, paprika y queso parmesano rallado. Acompañadas de aderezo ranch de la casa.</p>
-                </div>
-                <div class="product-footer">
-                    <span class="product-price">$75 MXN</span>
-                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-content">
-                    <h3 class="product-title">Aros de Cebolla Gourmet</h3>
-                    <p class="product-desc">Aros de cebolla gruesos empanados al estilo tempura crujiente, servidos bien calientes con dip de salsa BBQ artesanal ahumada.</p>
-                </div>
-                <div class="product-footer">
-                    <span class="product-price">$65 MXN</span>
-                    <a href="tel:NUMERO" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-content">
-                    <h3 class="product-title">Malteada de Vainilla & Bourbon</h3>
-                    <p class="product-desc">Cremosa malteada elaborada con helado artesanal de vainilla de papantla, toque de extracto de bourbon sin alcohol, crema batida y cereza marrasquino.</p>
-                </div>
-                <div class="product-footer">
-                    <span class="product-price">$85 MXN</span>
-                    <a href="tel:33999999" class="btn-pedir"><i class="fa-solid fa-cart-shopping"></i> Pedir</a>
-                </div>
-            </div>
+                <a href="https://wa.me/33 XXXX XXXX" target="_blank" class="btn-whatsapp-order disabled" id="btn-send-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+                </a>
+            </aside>
 
         </div>
 
@@ -391,6 +655,147 @@
         </footer>
 
     </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "33 XXXX XXXX";
+        const order = {};
+
+        const cards = document.querySelectorAll('.product-card');
+        const inspectorList = document.getElementById('inspector-list');
+        const inspectorTotal = document.getElementById('inspector-total');
+        const btnSendWhatsApp = document.getElementById('btn-send-whatsapp');
+        const btnClearOrder = document.getElementById('btn-clear-order');
+
+        function buildWhatsAppMessage(itemsObj) {
+            const entries = Object.values(itemsObj);
+            let lines = ["QUIERO HACER EL SIGUIENTE PEDIDO:", ""];
+            let total = 0;
+
+            entries.forEach(item => {
+                lines.push(`${item.name}: ${item.qty}`);
+                total += item.price * item.qty;
+            });
+
+            lines.push("");
+            lines.push(`TOTAL: $${total}`);
+            return encodeURIComponent(lines.join("\n"));
+        }
+
+        function getWhatsAppUrl(itemsObj) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage(itemsObj)}`;
+        }
+
+        function addProduct(card) {
+            const id = card.dataset.id;
+            const name = card.dataset.name;
+            const price = parseFloat(card.dataset.price);
+
+            if (!order[id]) {
+                order[id] = { id, name, price, qty: 1 };
+            } else {
+                order[id].qty += 1;
+            }
+            renderOrder();
+        }
+
+        function changeQty(id, delta) {
+            if (!order[id]) return;
+            order[id].qty += delta;
+            if (order[id].qty <= 0) {
+                delete order[id];
+            }
+            renderOrder();
+        }
+
+        function renderOrder() {
+            const entries = Object.values(order);
+            let total = 0;
+
+            cards.forEach(card => {
+                const id = card.dataset.id;
+                const badge = document.getElementById(`badge-${id}`);
+                if (order[id]) {
+                    card.classList.add('selected');
+                    badge.textContent = order[id].qty;
+                } else {
+                    card.classList.remove('selected');
+                    badge.textContent = '0';
+                }
+            });
+
+            if (entries.length === 0) {
+                inspectorList.innerHTML = '<p class="inspector-empty">Haz clic en cualquier tarjeta para agregar productos a tu orden.</p>';
+                inspectorTotal.textContent = '$0 MXN';
+                btnSendWhatsApp.classList.add('disabled');
+                btnSendWhatsApp.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+                return;
+            }
+
+            inspectorList.innerHTML = '';
+            entries.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+
+                const row = document.createElement('div');
+                row.className = 'inspector-item';
+                row.innerHTML = `
+                    <div class="inspector-item-top">
+                        <span class="inspector-item-name">${item.name}: ${item.qty}</span>
+                        <span class="inspector-item-subtotal">$${subtotal} MXN</span>
+                    </div>
+                    <div class="inspector-item-controls">
+                        <span class="inspector-item-count-label">$${item.price} c/u</span>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+                            <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                `;
+                inspectorList.appendChild(row);
+            });
+
+            inspectorTotal.textContent = `$${total} MXN`;
+            btnSendWhatsApp.classList.remove('disabled');
+            btnSendWhatsApp.href = getWhatsAppUrl(order);
+
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = btn.dataset.id;
+                    const action = btn.dataset.action;
+                    changeQty(id, action === 'inc' ? 1 : -1);
+                });
+            });
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                addProduct(card);
+            });
+
+            const btnPedir = card.querySelector('.btn-pedir');
+            btnPedir.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = card.dataset.id;
+                const name = card.dataset.name;
+                const price = parseFloat(card.dataset.price);
+
+                if (Object.keys(order).length > 0 && order[id]) {
+                    btnPedir.href = getWhatsAppUrl(order);
+                } else {
+                    const tempOrder = { [id]: { id, name, price, qty: 1 } };
+                    btnPedir.href = getWhatsAppUrl(tempOrder);
+                }
+            });
+        });
+
+        btnClearOrder.addEventListener('click', () => {
+            for (const key in order) {
+                delete order[key];
+            }
+            renderOrder();
+        });
+    </script>
 
 </body>
 </html>
